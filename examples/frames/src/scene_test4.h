@@ -70,13 +70,10 @@ namespace Test4 {
 	/*****************************************************************************************/
 
 	struct Bullet {
-		// constexpr prepare
-		
-		static constexpr float cBodyHeight{ gg.tp2._data_pics_circle32.uvRect.h };
-
-		// for draw black border
-		static constexpr float cBorderWidth{ 5 };
-		static constexpr float cBorderScale_Body{ (cBodyHeight + cBorderWidth * 2) / cBodyHeight };
+		// anim
+		inline static auto& pics{ gg.tp_plasma.pics_plasma_ };
+		static constexpr float picsCount{ std::size(pics) };
+		static constexpr float picsFrameIndexInc{ 30 * gg.cDelta };
 
 		static constexpr xx::RGB8 cColor{ xx::RGB8_White };
 		static constexpr float cMaxLife{ 2 };
@@ -89,16 +86,17 @@ namespace Test4 {
 		XY pos{}, inc{};
 		float radians{};
 		float deadTime{};
+		float frameIndex{};
 		float alpha{};
 		xx::RGBA8 color{};
 
 		Scene* scene{};
 		xx::Weak<Cannon> shooter;
 		void Init(Cannon* shooter_);
-		void Step();
+		void StepFrame();
+		void StepAnim();
 		int32_t Update();
-		void Draw1();
-		void Draw2();
+		void Draw();
 	};
 
 }

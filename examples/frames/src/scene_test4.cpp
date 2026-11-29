@@ -43,18 +43,14 @@ namespace Test4 {
 	}
 
 	void Scene::Draw() {
-		//gg.Quad().DrawFrame(gg.tp2.pics_circle64, {}, 10.f * cam.scale);
-
+		// draw
+		for (int32_t i = 0, e = bullets.len; i < e; ++i) {
+			bullets[i]->Draw();
+		}
 		// draw1
 		cannon->Draw1();
-		for (int32_t i = 0, e = bullets.len; i < e; ++i) {
-			bullets[i]->Draw1();
-		}
 		// draw2
 		cannon->Draw2();
-		for (int32_t i = 0, e = bullets.len; i < e; ++i) {
-			bullets[i]->Draw2();
-		}
 
 		// ...
 		gg.DrawNode(ui);
@@ -162,7 +158,14 @@ namespace Test4 {
 		color.SetPMAColor(cColor, alpha);
 	}
 
-	void Bullet::Step() {
+	void Bullet::StepFrame() {
+		frameIndex += picsFrameIndexInc;
+		while (frameIndex >= picsCount) {
+			frameIndex -= picsCount;
+		}
+	}
+
+	void Bullet::StepAnim() {
 		XX_BEGIN(_1);
 		while (deadTime > gg.time) {
 			XX_YIELD(_1);
@@ -179,22 +182,14 @@ namespace Test4 {
 	}
 
 	int32_t Bullet::Update() {
-		Step();
+		StepFrame();
+		StepAnim();
 		return alpha == 0;
 	}
 
-	void Bullet::Draw1() {
+	void Bullet::Draw() {
 		auto& cam = scene->cam;
-		// draw black border
-		gg.Quad().DrawFrame(gg.tp2.pics_circle32, cam.ToGLPos(pos)
-			, cBorderScale_Body * cam.scale, -radians, 1, {0,0,0,color.a});
-	}
-
-	void Bullet::Draw2() {
-		auto& cam = scene->cam;
-		// draw shape
-		gg.Quad().DrawFrame(gg.tp2.pics_circle32, cam.ToGLPos(pos)
+		gg.Quad().DrawFrame(pics[(int32_t)frameIndex], cam.ToGLPos(pos)
 			, cam.scale, -radians, 1, color);
 	}
-
 }
