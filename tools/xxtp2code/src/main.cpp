@@ -28,7 +28,7 @@ struct TPTrim {
 };
 
 struct TPNode {
-	std::string name, oriName;
+	std::string name, path;
 	TPUV uv;
 	TPTrim trim;
 	TPPivot pivot, pivotBak;
@@ -50,7 +50,7 @@ AJSON(TPUV, x, y, w, h);
 AJSON(TPScale9, x, y, w, h);
 AJSON(TPTrim, oX, oY, sW, sH);
 AJSON(TPPivot, x, y);
-AJSON(TPNode, name, uv, trim, pivot, scale9);
+AJSON(TPNode, name, path, uv, trim, pivot, scale9);
 AJSON(TPSize, w, h);
 AJSON(TP, texture, size, extrude, frames);
 
@@ -105,7 +105,6 @@ press ENTER to continue...)#";
 		// prepare
 		for (auto& f : tp.frames) {
 			auto& k = f.name;
-			f.oriName = f.name;
 			std::cout << "handle frame: " << k << std::endl;
 			if (k[0] >= '0' && k[0] <= '9') k = '_' + k;
 			for (auto& c : k) {
@@ -181,7 +180,7 @@ press ENTER to continue...)#";
 			// todo: // ../tp1/pics/a64.png
 
 			xx::Append(code1, R"#(
-	// ../)#", codeFileName, "/", f->oriName, R"#(
+	// ../)#", codeFileName, "/", f->path, R"#(
 	static constexpr xx::FrameData _data_)#", f->name, "{ xx::UVRect{"
 				, uvRectCode, "}, xx::UVRect{", uvTrimCode, "}, xx::XY{", anchorCode, "}, "
 				, extrudeCode, ", 0 };");

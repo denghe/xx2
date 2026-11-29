@@ -3,6 +3,7 @@
 #include <tp1.h>
 #include <tp2.h>
 #include <tpfonts.h>
+#include <tp_plasma.h>
 
 struct Game : xx::GameBase {
 	static constexpr float cFps{ 120 };
@@ -23,6 +24,7 @@ struct Game : xx::GameBase {
 	Tp1 tp1;
 	Tp2 tp2;
 	Tpfonts tpfonts;
+	Tp_plasma tp_plasma;
 
 	void Init() override;
 	void GLInit() override;

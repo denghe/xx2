@@ -22,6 +22,8 @@ void Game::GLInit() {
 	tp1.Load(rootPath);
 	tp2.Load(rootPath);
 	tpfonts.Load(rootPath);
+	tp_plasma.Load(rootPath);
+	// ...
 
 	// init first scene
 	scene.Emplace<Scene_MainMenu>()->Init();
