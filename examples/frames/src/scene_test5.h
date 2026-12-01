@@ -1,6 +1,8 @@
 #pragma once
 #include "game.h"
 
+// code gen by gpt61
+
 namespace Test5 {
 
 	struct Tank;
