@@ -5,6 +5,7 @@
 #include "scene_test3.h"
 #include "scene_test4.h"
 #include "scene_test5.h"
+#include "scene_test6.h"
 // ...
 
 void Scene_MainMenu::Init() {
@@ -18,7 +19,7 @@ void Scene_MainMenu::MakeUI() {
 	static constexpr float cMargin{ 20 };
 
 	auto basePos = gg.p5;
-	auto offset = basePos + XY{ 0, 80 };
+	auto offset = basePos + XY{ 0, 400 };
 	auto anchor = gg.a5;
 	auto fontSize = cItemHeight - gg.embed.cfg_s9bN->paddings.TopBottom();
 	auto titleText = "texture packer to code tests";
@@ -26,25 +27,29 @@ void Scene_MainMenu::MakeUI() {
 
 	ui.Emplace()->InitRoot(gg.scale);
 
-	offset.y -= cLineHeight * 1.2;
+	offset.y -= cLineHeight * 1.2f;
 	ui->Make<xx::LabelButton>()->Init(2, offset, anchor, fontSize)("test1").onClicked = [this] {
 		gg.MakeScene<Test1::Scene>()->Init();
 	};
-	offset.y -= cLineHeight * 1.2;
+	offset.y -= cLineHeight * 1.2f;
 	ui->Make<xx::LabelButton>()->Init(2, offset, anchor, fontSize)("test2").onClicked = [this] {
 		gg.MakeScene<Test2::Scene>()->Init();
 	};
-	offset.y -= cLineHeight * 1.2;
+	offset.y -= cLineHeight * 1.2f;
 	ui->Make<xx::LabelButton>()->Init(2, offset, anchor, fontSize)("test3").onClicked = [this] {
 		gg.MakeScene<Test3::Scene>()->Init();
 	};
-	offset.y -= cLineHeight * 1.2;
+	offset.y -= cLineHeight * 1.2f;
 	ui->Make<xx::LabelButton>()->Init(2, offset, anchor, fontSize)("test4").onClicked = [this] {
 		gg.MakeScene<Test4::Scene>()->Init();
 	};
-	offset.y -= cLineHeight * 1.2;
+	offset.y -= cLineHeight * 1.2f;
 	ui->Make<xx::LabelButton>()->Init(2, offset, anchor, fontSize)("test5").onClicked = [this] {
 		gg.MakeScene<Test5::Scene>()->Init();
+	};
+	offset.y -= cLineHeight * 1.2f;
+	ui->Make<xx::LabelButton>()->Init(2, offset, anchor, fontSize)("test6").onClicked = [this] {
+		gg.MakeScene<Test6::Scene>()->Init();
 	};
 
 	gg.clearColor = xx::RGBA8_Black;
