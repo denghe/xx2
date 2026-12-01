@@ -11,11 +11,17 @@ namespace xx {
     // xx_game.h
     /**************************************************************************************************/
 
+#ifdef __APPLE__
+    void MacSelectASCIIInputSource();
+#endif
+
     // call at Init / Run
     void GameBase::DisableIME() {
-        // todo: more platform support
+        imeDisabled = true;
 #ifdef WIN32
         ImmDisableIME(0);
+#elif defined(__APPLE__)
+        MacSelectASCIIInputSource();
 #endif
     }
 
@@ -717,8 +723,18 @@ namespace xx {
 		glfwSetWindowFocusCallback(wnd, [](GLFWwindow* wnd, int focused) {
 			auto g = (GameBase*)glfwGetWindowUserPointer(wnd);
 			g->focused = focused != 0;
+#ifdef __APPLE__
+			if (g->imeDisabled && g->focused) {
+				MacSelectASCIIInputSource();
+			}
+#endif
 			g->OnFocus(g->focused);
 		});
+#ifdef __APPLE__
+		if (imeDisabled) {
+			MacSelectASCIIInputSource();
+		}
+#endif
 
 		// frame buffer resize
 		glfwSetFramebufferSizeCallback(wnd, [](GLFWwindow* wnd, int w, int h) {

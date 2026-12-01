@@ -92,6 +92,7 @@ namespace xx {
         JoyState joy;										// joy = sum(joys) ( easy access for single player )
 
         bool running{};										// set false: quit app
+        bool imeDisabled{};									// set true by DisableIME()
 
         bool focused{};										// user readonly
         bool isFullScreen{};								// user readonly

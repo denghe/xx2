@@ -77,8 +77,10 @@ target_link_libraries(xx opus)
 target_link_libraries(xx opusfile)
 
 if (APPLE)
+	#target_sources(xx PRIVATE src/xx_ime_mac.cpp)
 	find_library(AUDIOTOOLBOX_FRAMEWORK AudioToolbox)
-	target_link_libraries(xx ${AUDIOTOOLBOX_FRAMEWORK})
+	find_library(CARBON_FRAMEWORK Carbon)
+	target_link_libraries(xx ${AUDIOTOOLBOX_FRAMEWORK} ${CARBON_FRAMEWORK})
 endif()
 
 
