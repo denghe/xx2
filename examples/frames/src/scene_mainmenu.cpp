@@ -4,6 +4,7 @@
 #include "scene_test2.h"
 #include "scene_test3.h"
 #include "scene_test4.h"
+#include "scene_test5.h"
 #include "scene_test6.h"
 // ...
 
@@ -41,6 +42,10 @@ void Scene_MainMenu::MakeUI() {
 	offset.y -= cLineHeight * 1.2f;
 	ui->Make<xx::LabelButton>()->Init(2, offset, anchor, fontSize)("test4").onClicked = [this] {
 		gg.MakeScene<Test4::Scene>()->Init();
+	};
+	offset.y -= cLineHeight * 1.2f;
+	ui->Make<xx::LabelButton>()->Init(2, offset, anchor, fontSize)("test5").onClicked = [this] {
+		gg.MakeScene<Test5::Scene>()->Init();
 	};
 	offset.y -= cLineHeight * 1.2f;
 	ui->Make<xx::LabelButton>()->Init(2, offset, anchor, fontSize)("test6").onClicked = [this] {
