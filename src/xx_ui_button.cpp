@@ -76,7 +76,15 @@ namespace xx {
 		auto handlerPointer = uiHandler.TryGetPointer();
 
 		if (handlerPointer != nullptr && handlerPointer != scissor && handlerPointer != this) {
-			return 0;
+			if (scissor || handlerPointer->z >= z) return 0;
+			for (int32_t i = 0; i <= GLFW_MOUSE_BUTTON_LAST; ++i) {
+				if (eb.mouse[i]) return 0;
+			}
+			auto oldButton = dynamic_cast<Button*>(handlerPointer);
+			if (!oldButton || oldButton->scissor || oldButton->pressedInScissor || !oldButton->focused) return 0;
+			// Ordinary hover may yield to a higher z; drag captures keep their handler.
+			oldButton->LostFocus();
+			if (uiHandler) return 0;
 		}
 
 		if (!scissor) {
