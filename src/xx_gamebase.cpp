@@ -325,7 +325,7 @@ namespace xx {
 
 	// example: SleepSecs(cDelta - (glfwGetTime() - time));
 	void GameBase::SleepSecs(double secs) {
-#if WIN32
+#ifdef WIN32
 		if (secs > 0) {
 			WaitForSingleObjectEx(eventForDelay, uint64_t(secs * 1000.0 + 0.5), FALSE);
 		}
