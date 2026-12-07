@@ -149,6 +149,9 @@ namespace xx {
         bool pressedInScissor{};
         virtual int32_t OnMouseDown(int32_t btnId_) { return 0; };	// return 1: swallow
         virtual int32_t OnMouseMove() { return 0; };
+        virtual int32_t OnKey(int32_t key_, int32_t action_, int32_t mods_) { return 0; };
+        virtual void OnChar(char32_t c_) {};
+        virtual void OnKeyboardFocusLost() {};
         bool MousePosInArea() const;
         virtual void TransUpdate() override;
         ~MouseEventHandlerNode();

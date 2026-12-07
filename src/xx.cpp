@@ -58,4 +58,5 @@
 #include "xx_ui_scale9config.cpp"
 #include "xx_ui_scrollview.cpp"
 #include "xx_ui_slider.cpp"
+#include "xx_ui_textinput.cpp"
 

@@ -435,6 +435,10 @@ namespace xx {
 
 	void GameBase::HandleMouseButtonPressed(int32_t idx) {
 		// known issue: macos maybe duplicate msg ( when click button switch full screen )
+		auto keyboardHandler = GetUIKeyboardHandler();
+		if (keyboardHandler && !keyboardHandler->PosInArea(mousePos)) {
+			SetUIKeyboardHandler({});
+		}
 		// search
 		uiGrid.ForeachPoint(uiGrid.worldSize * 0.5f + mousePos);
 
@@ -458,7 +462,14 @@ namespace xx {
 		for (auto& w : tmpWNodes) {
 			if (!w) continue;
 			if (!w->PosInScissor(mousePos)) continue;
-			if (w->OnMouseDown(idx)) break;
+			auto target = w.Lock();
+			if (target->OnMouseDown(idx)) {
+				if (keyboardHandler && target.pointer != keyboardHandler.pointer
+					&& uiKeyboardHandler.TryGetPointer() == keyboardHandler.pointer) {
+					SetUIKeyboardHandler({});
+				}
+				break;
+			}
 		}
 
 		// cleanup
@@ -501,6 +512,73 @@ namespace xx {
 		keyboard[idx].Release();
 	}
 
+	void GameBase::SetUIKeyboardHandler(Weak<MouseEventHandlerNode> handler_) {
+		if (uiKeyboardHandler.h == handler_.h) return;
+		auto previous = uiKeyboardHandler.Lock();
+		uiKeyboardHandler = std::move(handler_);
+		uiKeyboardRoot.Reset();
+		if (auto current = uiKeyboardHandler.Lock()) {
+			Shared<Node> root = current;
+			while (auto p = root->parent.Lock()) {
+				root = std::move(p);
+			}
+			uiKeyboardRoot = WeakFromThis(root.pointer);
+		}
+		// Publish the new handler before calling user code, which may change focus again.
+		if (previous) previous->OnKeyboardFocusLost();
+	}
+
+	Shared<MouseEventHandlerNode> GameBase::GetUIKeyboardHandler() {
+		auto handler = uiKeyboardHandler.Lock();
+		if (!handler) {
+			uiKeyboardHandler.Reset();
+			uiKeyboardRoot.Reset();
+			return {};
+		}
+		bool valid = bool(handler->parent) && bool(uiKeyboardRoot);
+		Shared<Node> current = handler;
+		while (valid) {
+			if (!current->visible || !current->enabled) {
+				valid = false;
+				break;
+			}
+			auto p = current->parent.Lock();
+			if (!p) {
+				valid = !current->parent.h && current.pointer == uiKeyboardRoot.TryGetPointer();
+				break;
+			}
+			auto index = current->indexAtParentChildren;
+			if (index < 0 || index >= p->children.len || p->children[index].pointer != current.pointer) {
+				valid = false;
+				break;
+			}
+			current = std::move(p);
+		}
+		if (!valid) {
+			SetUIKeyboardHandler({});
+			return {};
+		}
+		return handler;
+	}
+
+	void GameBase::HandleKey(int32_t key_, int32_t action_, int32_t mods_) {
+		if (key_ < 0 || key_ > GLFW_KEY_LAST) return;
+		auto handler = GetUIKeyboardHandler();
+		bool handled = handler && handler->OnKey(key_, action_, mods_);
+		if (action_ == GLFW_RELEASE || handled) {
+			HandleKeyboardReleased(key_);
+		}
+		else if (action_ == GLFW_PRESS) {
+			HandleKeyboardPressed(key_);
+		}
+	}
+
+	void GameBase::HandleChar(char32_t c_) {
+		if (auto handler = GetUIKeyboardHandler()) {
+			handler->OnChar(c_);
+		}
+	}
+
 	void GameBase::HandleJoystickConnected(int jid) {
 		auto& joy = joys.Emplace();
 		joy.Init(&time);
@@ -522,6 +600,7 @@ namespace xx {
 		if (sound.Update()) {
 			OnSoundDeviceReset();
 		}
+		GetUIKeyboardHandler();
 
 		// call ui auto updates
 		for (int32_t i = uiAutoUpdates.len - 1; i >= 0; --i) {
@@ -728,6 +807,7 @@ namespace xx {
 				MacSelectASCIIInputSource();
 			}
 #endif
+			if (!g->focused) g->SetUIKeyboardHandler({});
 			g->OnFocus(g->focused);
 		});
 #ifdef __APPLE__
@@ -794,13 +874,11 @@ namespace xx {
 				g->OnResize(true);
 				return;
 			}
-			if (action == GLFW_RELEASE) {
-				g->HandleKeyboardReleased(key);
-			}
-			else if (action == GLFW_PRESS) {
-				g->HandleKeyboardPressed(key);
-			}
-			// else action == GLFW_REPEAT
+			g->HandleKey(key, action, mods);
+		});
+		glfwSetCharCallback(wnd, [](GLFWwindow* wnd, unsigned int c) {
+			auto g = (GameBase*)glfwGetWindowUserPointer(wnd);
+			g->HandleChar((char32_t)c);
 		});
 
 		// joystick
