@@ -187,7 +187,7 @@ press ENTER to continue...)#";
 
 			if (f->scale9) {
 				xx::Append(code1, R"#(
-	static constexpr xx::FromTo<xx::XY> _scale9_)#", f->name, "{ {", f->scale9.x, ", ", f->scale9.y, "}, {", f->scale9.w, ", ", f->scale9.h, "} };");
+	static constexpr xx::UVRect _scale9_)#", f->name, "{ ", f->scale9.x, ", ", f->scale9.y, ", ", f->scale9.w, ", ", f->scale9.h, " };");
 			}
 
 		};
