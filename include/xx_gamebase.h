@@ -108,6 +108,8 @@ namespace xx {
         bool autoFullScreen{};
 
         Weak<Node> uiHandler;
+        Weak<MouseEventHandlerNode> uiKeyboardHandler;
+        Weak<Node> uiKeyboardRoot;
         Grid2dBox uiGrid;
         List<Weak<Node>> uiAutoUpdates;
 
@@ -227,6 +229,10 @@ namespace xx {
         void HandleMouseWheel(double xoffset, double yoffset);
         void HandleKeyboardPressed(int32_t idx);
         void HandleKeyboardReleased(int32_t idx);
+        void SetUIKeyboardHandler(Weak<MouseEventHandlerNode> handler_);
+        Shared<MouseEventHandlerNode> GetUIKeyboardHandler();
+        void HandleKey(int32_t key_, int32_t action_, int32_t mods_);
+        void HandleChar(char32_t c_);
         void HandleJoystickConnected(int jid);
         void HandleJoystickDisconnected(int jid);
         void BaseUpdate();

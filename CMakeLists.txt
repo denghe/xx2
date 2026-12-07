@@ -120,7 +120,7 @@ if(MSVC)
 	#add_compile_options($<$<PLATFORM_ID:Windows>:/MP${Biogears_BUILD_PARALLEL_LEVEL}>)
 	target_compile_options(xx PRIVATE
 		$<$<PLATFORM_ID:Windows>:/fp:fast>
-		$<$<PLATFORM_ID:Windows>:/std:c17>
+		$<$<COMPILE_LANGUAGE:C>:/std:c17>
 		$<$<PLATFORM_ID:Windows>:/bigobj>
 		$<$<PLATFORM_ID:Windows>:/MP${Biogears_BUILD_PARALLEL_LEVEL}>
 	)

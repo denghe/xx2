@@ -41,6 +41,7 @@
 #include "xx_ui_imagelabelbutton.h"
 #include "xx_ui_checkbox.h"
 #include "xx_ui_slider.h"
+#include "xx_ui_textinput.h"
 #include "xx_ui_background.h"
 #include "xx_ui_dropdownlist.h"
 #include "xx_ui_scrollview.h"
