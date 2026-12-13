@@ -87,7 +87,8 @@ press ENTER to continue...)#";
 		auto vn = "charCodes_" + pn;
 		auto fn = outDir.u8string() + u8".h";
 		std::string code;
-		xx::AppendFormat(code, R"#(static constexpr int {0}[] = {{)#", vn);
+		xx::AppendFormat(code, R"#(#pragma once
+inline constexpr int {0}[] = {{)#", vn);
 		for (auto& c : charCodes) {
 			xx::AppendFormat(code, R"#(
 {0},)#", c);
